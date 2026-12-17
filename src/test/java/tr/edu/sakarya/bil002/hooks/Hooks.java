@@ -6,6 +6,8 @@ import io.cucumber.java.Scenario;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashMap;
+import java.util.Map;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
@@ -25,7 +27,12 @@ public class Hooks {
         } else {
             options.addArguments("--start-maximized");
         }
-        options.addArguments("--disable-notifications");
+        Map<String, Object> prefs = new HashMap<>();
+        prefs.put("credentials_enable_service", false);
+        prefs.put("profile.password_manager_enabled", false);
+        prefs.put("profile.password_manager_leak_detection", false);
+        options.setExperimentalOption("prefs", prefs);
+        options.addArguments("--incognito", "--disable-notifications", "--disable-features=PasswordLeakDetection");
         driver = new ChromeDriver(options);
     }
 

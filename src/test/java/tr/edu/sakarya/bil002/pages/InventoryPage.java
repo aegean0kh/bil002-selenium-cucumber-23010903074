@@ -3,6 +3,7 @@ package tr.edu.sakarya.bil002.pages;
 import java.time.Duration;
 import java.util.Locale;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -24,8 +25,12 @@ public class InventoryPage {
     public void addProductByName(String productName) {
         String slug = productName.toLowerCase(Locale.ROOT).replace(" ", "-");
         By addBtn = By.id("add-to-cart-" + slug);
-        WebElement button = wait.until(ExpectedConditions.elementToBeClickable(addBtn));
-        button.click();
+        By removeBtn = By.id("remove-" + slug);
+        wait.until(ExpectedConditions.elementToBeClickable(addBtn)).click();
+        if (driver.findElements(removeBtn).isEmpty() && !driver.findElements(addBtn).isEmpty()) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", driver.findElement(addBtn));
+        }
+        wait.until(ExpectedConditions.visibilityOfElementLocated(removeBtn));
     }
 
     public String getCartBadgeCount() {
@@ -35,5 +40,9 @@ public class InventoryPage {
 
     public void openCart() {
         wait.until(ExpectedConditions.elementToBeClickable(cartLink)).click();
+        if (!driver.getCurrentUrl().contains("cart.html") && !driver.findElements(cartLink).isEmpty()) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", driver.findElement(cartLink));
+        }
+        wait.until(ExpectedConditions.urlContains("cart.html"));
     }
 }

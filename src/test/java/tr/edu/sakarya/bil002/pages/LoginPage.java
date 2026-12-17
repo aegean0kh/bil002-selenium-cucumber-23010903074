@@ -34,19 +34,17 @@ public class LoginPage {
         if (username != null && !username.isEmpty()) {
             userEl.sendKeys(username);
         }
-
         WebElement passEl = wait.until(ExpectedConditions.visibilityOfElementLocated(passwordInput));
         passEl.clear();
         if (password != null && !password.isEmpty()) {
             passEl.sendKeys(password);
         }
-
         wait.until(ExpectedConditions.elementToBeClickable(loginButton)).click();
     }
 
     public boolean isOnProductsPage() {
-        WebElement titleEl = wait.until(ExpectedConditions.visibilityOfElementLocated(inventoryTitle));
-        return "Products".equals(titleEl.getText().trim());
+        wait.until(ExpectedConditions.urlContains("inventory.html"));
+        return wait.until(ExpectedConditions.textToBe(inventoryTitle, "Products"));
     }
 
     public String getErrorMessage() {

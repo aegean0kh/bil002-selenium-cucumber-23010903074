@@ -24,8 +24,8 @@ public class CartPage {
     }
 
     public boolean isOnCartPage() {
-        WebElement titleEl = wait.until(ExpectedConditions.visibilityOfElementLocated(pageTitle));
-        return "Your Cart".equals(titleEl.getText().trim());
+        wait.until(ExpectedConditions.urlContains("cart.html"));
+        return wait.until(ExpectedConditions.textToBe(pageTitle, "Your Cart"));
     }
 
     public boolean containsProduct(String productName) {
