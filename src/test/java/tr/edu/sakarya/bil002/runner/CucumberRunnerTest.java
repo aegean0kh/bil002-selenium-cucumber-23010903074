@@ -12,6 +12,6 @@ import org.junit.platform.suite.api.Suite;
 @IncludeEngines("cucumber")
 @SelectClasspathResource("features")
 @ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "tr.edu.sakarya.bil002.steps,tr.edu.sakarya.bil002.hooks")
-@ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty,summary")
+@ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty,summary,html:target/cucumber-report.html")
 public class CucumberRunnerTest {
 }

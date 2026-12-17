@@ -31,13 +31,17 @@ public class LoginPage {
     public void login(String username, String password) {
         WebElement userEl = wait.until(ExpectedConditions.visibilityOfElementLocated(usernameInput));
         userEl.clear();
-        userEl.sendKeys(username);
+        if (username != null && !username.isEmpty()) {
+            userEl.sendKeys(username);
+        }
 
-        WebElement passEl = driver.findElement(passwordInput);
+        WebElement passEl = wait.until(ExpectedConditions.visibilityOfElementLocated(passwordInput));
         passEl.clear();
-        passEl.sendKeys(password);
+        if (password != null && !password.isEmpty()) {
+            passEl.sendKeys(password);
+        }
 
-        driver.findElement(loginButton).click();
+        wait.until(ExpectedConditions.elementToBeClickable(loginButton)).click();
     }
 
     public boolean isOnProductsPage() {
@@ -45,7 +49,8 @@ public class LoginPage {
         return "Products".equals(titleEl.getText().trim());
     }
 
-    public boolean isErrorDisplayed() {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(errorBanner)).isDisplayed();
+    public String getErrorMessage() {
+        WebElement banner = wait.until(ExpectedConditions.visibilityOfElementLocated(errorBanner));
+        return banner.getText().trim();
     }
 }

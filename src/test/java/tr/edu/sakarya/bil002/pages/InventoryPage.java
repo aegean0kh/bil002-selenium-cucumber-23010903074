@@ -1,6 +1,7 @@
 package tr.edu.sakarya.bil002.pages;
 
 import java.time.Duration;
+import java.util.Locale;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -13,13 +14,15 @@ public class InventoryPage {
     private final WebDriverWait wait;
 
     private final By cartBadge = By.className("shopping_cart_badge");
+    private final By cartLink = By.className("shopping_cart_link");
 
     public InventoryPage(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
-    public void addProductBySlug(String slug) {
+    public void addProductByName(String productName) {
+        String slug = productName.toLowerCase(Locale.ROOT).replace(" ", "-");
         By addBtn = By.id("add-to-cart-" + slug);
         WebElement button = wait.until(ExpectedConditions.elementToBeClickable(addBtn));
         button.click();
@@ -28,5 +31,9 @@ public class InventoryPage {
     public String getCartBadgeCount() {
         WebElement badge = wait.until(ExpectedConditions.visibilityOfElementLocated(cartBadge));
         return badge.getText().trim();
+    }
+
+    public void openCart() {
+        wait.until(ExpectedConditions.elementToBeClickable(cartLink)).click();
     }
 }
